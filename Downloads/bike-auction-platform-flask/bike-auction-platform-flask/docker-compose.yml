@@ -1,0 +1,46 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: bike-auction-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bike_auction
+      MYSQL_USER: revbid
+      MYSQL_PASSWORD: revbid_local_password
+      MYSQL_ROOT_PASSWORD: local_root_password
+      TZ: UTC
+    ports:
+      - "3307:3306"
+    volumes:
+      - bike_auction_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-urevbid", "-prevbid_local_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./server
+    container_name: bike-auction-api
+    restart: unless-stopped
+    environment:
+      JWT_SECRET: local-only-change-this-secret-before-deployment
+      JWT_EXPIRES_IN: 3600
+      CLIENT_ORIGINS: http://localhost:8443,http://127.0.0.1:8443,https://bike-auction-platform-phi.vercel.app
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: bike_auction
+      DB_USER: revbid
+      DB_PASSWORD: revbid_local_password
+      DB_SSL: "false"
+      PORT: 4000
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./server:/app
+
+volumes:
+  bike_auction_mysql_data:

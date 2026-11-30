@@ -1,0 +1,18 @@
+{
+  "title": "RevBid | Motorcycle Auctions",
+  "description": "Discover verified motorcycles, follow transparent auctions, and bid with confidence on RevBid.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.svg"
+  },
+  "openGraph": {
+    "image": "https://bike-auction-platform-phi.vercel.app/revbid-social.svg"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
