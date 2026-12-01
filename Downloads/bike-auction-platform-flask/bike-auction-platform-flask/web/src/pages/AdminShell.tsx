@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth";
 import { Button, Icon, Logo, cx } from "../ui";
 
@@ -20,7 +20,9 @@ export default function AdminShell({
   return (
     <div className="admin-layout">
       <aside className="sidebar">
-        <div className="side-logo"><Logo /></div>
+        <Link to="/auctions" className="side-logo logo-button">
+  <Logo />
+</Link>
         <div className="side-label">Workspace</div>
         <div className="side-nav">
           {ITEMS.map((i) => (
