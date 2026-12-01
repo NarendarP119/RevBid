@@ -5,4 +5,4 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 EXPOSE 4000
-CMD ["sh", "-c", "python migrate.py && exec python run.py"]
+CMD ["sh", "-c", "python migrate.py && python seed.py && exec python run.py"]
